@@ -90,40 +90,6 @@ export function Dashboard() {
             <div className="container max-w-full p-4 lg:p-6 animate-fade-in">
               <h1 className="text-2xl font-bold mb-6">Market Dashboard</h1>
               
-              {/* Top Tabs Section */}
-              <div className="mb-6 animate-slide-up" style={{ '--delay': '50ms' } as React.CSSProperties}>
-                <Tabs defaultValue="markets" className="w-full">
-                  <TabsList className="grid w-full grid-cols-3 max-w-md mx-auto mb-4">
-                    <TabsTrigger value="markets" className="text-xs p-2">
-                      <GlobeIcon className="h-4 w-4 mr-2" />
-                      Markets
-                    </TabsTrigger>
-                    <TabsTrigger value="currencies" className="text-xs p-2">
-                      <DollarSignIcon className="h-4 w-4 mr-2" />
-                      Forex
-                    </TabsTrigger>
-                    <TabsTrigger value="news" className="text-xs p-2">
-                      <NewspaperIcon className="h-4 w-4 mr-2" />
-                      News
-                    </TabsTrigger>
-                  </TabsList>
-                  
-                  <div className="min-h-[200px]">
-                    <TabsContent value="markets">
-                      <MarketOverview indices={indices} />
-                    </TabsContent>
-                    
-                    <TabsContent value="currencies">
-                      <CurrencyExchange currencies={currencies} />
-                    </TabsContent>
-                    
-                    <TabsContent value="news">
-                      <NewsCard news={mockNews} />
-                    </TabsContent>
-                  </div>
-                </Tabs>
-              </div>
-              
               {/* Stats Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 animate-slide-up" style={{ '--delay': '100ms' } as React.CSSProperties}>
                 <StatsCard 
@@ -194,6 +160,40 @@ export function Dashboard() {
                     volatility={2.5}
                   />
                 </div>
+              </div>
+              
+              {/* Bottom Tabs Section */}
+              <div className="mt-8 animate-slide-up" style={{ '--delay': '400ms' } as React.CSSProperties}>
+                <Tabs defaultValue="markets" className="w-full">
+                  <TabsList className="grid w-full grid-cols-3 max-w-md mx-auto mb-4">
+                    <TabsTrigger value="markets" className="text-xs p-2">
+                      <GlobeIcon className="h-4 w-4 mr-2" />
+                      Markets
+                    </TabsTrigger>
+                    <TabsTrigger value="currencies" className="text-xs p-2">
+                      <DollarSignIcon className="h-4 w-4 mr-2" />
+                      Forex
+                    </TabsTrigger>
+                    <TabsTrigger value="news" className="text-xs p-2">
+                      <NewspaperIcon className="h-4 w-4 mr-2" />
+                      News
+                    </TabsTrigger>
+                  </TabsList>
+                  
+                  <div className="min-h-[300px]">
+                    <TabsContent value="markets">
+                      <MarketOverview indices={indices} />
+                    </TabsContent>
+                    
+                    <TabsContent value="currencies">
+                      <CurrencyExchange currencies={currencies} />
+                    </TabsContent>
+                    
+                    <TabsContent value="news">
+                      <NewsCard news={mockNews} />
+                    </TabsContent>
+                  </div>
+                </Tabs>
               </div>
             </div>
           </main>
