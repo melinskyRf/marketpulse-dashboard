@@ -90,6 +90,40 @@ export function Dashboard() {
             <div className="container max-w-full p-4 lg:p-6 animate-fade-in">
               <h1 className="text-2xl font-bold mb-6">Market Dashboard</h1>
               
+              {/* Top Tabs Section */}
+              <div className="mb-6 animate-slide-up" style={{ '--delay': '50ms' } as React.CSSProperties}>
+                <Tabs defaultValue="markets" className="w-full">
+                  <TabsList className="grid w-full grid-cols-3 max-w-md mx-auto mb-4">
+                    <TabsTrigger value="markets" className="text-xs p-2">
+                      <GlobeIcon className="h-4 w-4 mr-2" />
+                      Markets
+                    </TabsTrigger>
+                    <TabsTrigger value="currencies" className="text-xs p-2">
+                      <DollarSignIcon className="h-4 w-4 mr-2" />
+                      Forex
+                    </TabsTrigger>
+                    <TabsTrigger value="news" className="text-xs p-2">
+                      <NewspaperIcon className="h-4 w-4 mr-2" />
+                      News
+                    </TabsTrigger>
+                  </TabsList>
+                  
+                  <div className="min-h-[200px]">
+                    <TabsContent value="markets">
+                      <MarketOverview indices={indices} />
+                    </TabsContent>
+                    
+                    <TabsContent value="currencies">
+                      <CurrencyExchange currencies={currencies} />
+                    </TabsContent>
+                    
+                    <TabsContent value="news">
+                      <NewsCard news={mockNews} />
+                    </TabsContent>
+                  </div>
+                </Tabs>
+              </div>
+              
               {/* Stats Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 animate-slide-up" style={{ '--delay': '100ms' } as React.CSSProperties}>
                 <StatsCard 
@@ -126,7 +160,7 @@ export function Dashboard() {
               </div>
               
               {/* Main Content Layout */}
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Left column - Stock list */}
                 <div className="lg:col-span-1 space-y-4 animate-fade-in" style={{ '--delay': '200ms' } as React.CSSProperties}>
                   <h2 className="text-xl font-semibold">Watchlist</h2>
@@ -151,7 +185,7 @@ export function Dashboard() {
                   </div>
                 </div>
                 
-                {/* Middle column - Chart only */}
+                {/* Right column - Chart */}
                 <div className="lg:col-span-2 space-y-4 animate-slide-up" style={{ '--delay': '300ms' } as React.CSSProperties}>
                   <StockChart 
                     symbol={selectedStock.symbol} 
@@ -159,42 +193,6 @@ export function Dashboard() {
                     currentPrice={selectedStock.price}
                     volatility={2.5}
                   />
-                </div>
-                
-                {/* Right column - Tabbed content */}
-                <div className="lg:col-span-1 animate-slide-up" style={{ '--delay': '400ms' } as React.CSSProperties}>
-                  <Tabs defaultValue="markets" className="w-full" orientation="vertical">
-                    <div className="flex">
-                      <TabsList className="flex flex-col h-fit w-auto mr-4 p-1">
-                        <TabsTrigger value="markets" className="w-full justify-start text-xs p-2">
-                          <GlobeIcon className="h-4 w-4 mr-2" />
-                          Markets
-                        </TabsTrigger>
-                        <TabsTrigger value="currencies" className="w-full justify-start text-xs p-2">
-                          <DollarSignIcon className="h-4 w-4 mr-2" />
-                          Forex
-                        </TabsTrigger>
-                        <TabsTrigger value="news" className="w-full justify-start text-xs p-2">
-                          <NewspaperIcon className="h-4 w-4 mr-2" />
-                          News
-                        </TabsTrigger>
-                      </TabsList>
-                      
-                      <div className="flex-1">
-                        <TabsContent value="markets" className="mt-0">
-                          <MarketOverview indices={indices} />
-                        </TabsContent>
-                        
-                        <TabsContent value="currencies" className="mt-0">
-                          <CurrencyExchange currencies={currencies} />
-                        </TabsContent>
-                        
-                        <TabsContent value="news" className="mt-0">
-                          <NewsCard news={mockNews} />
-                        </TabsContent>
-                      </div>
-                    </div>
-                  </Tabs>
                 </div>
               </div>
             </div>
